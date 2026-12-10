@@ -16,8 +16,8 @@ scalacOptions ++= Seq(
 
 libraryDependencies ++= Seq(
   "com.lihaoyi"   %% "mainargs"         % "0.7.8",
-  "org.scalameta" %% "munit"            % "1.2.4" % Test,
-  "org.scalameta" %% "munit-scalacheck" % "1.2.0" % Test
+  "org.scalameta" %% "munit"            % "1.3.6" % Test,
+  "org.scalameta" %% "munit-scalacheck" % "1.3.6" % Test
 )
 
 enablePlugins(JavaAppPackaging)
