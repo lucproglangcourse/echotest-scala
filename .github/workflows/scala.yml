@@ -18,8 +18,15 @@ jobs:
         distribution: 'temurin'
         java-version: '25'
     - uses: sbt/setup-sbt@v1
-    - name: Run tests
+
+    - name: Run tests (upstream demo baseline)
+      if: github.repository_owner == 'lucproglangcourse'
+      run: sbt "coverage ; testOnly * -- --exclude-tags=expected-fail ; coverageReport"
+
+    - name: Run full test suite (student fork)
+      if: github.repository_owner != 'lucproglangcourse'
       run: sbt "coverage ; test ; coverageReport"
+
     - uses: codecov/codecov-action@v7
       env:
         CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
