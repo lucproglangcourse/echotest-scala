@@ -1,28 +1,19 @@
 package edu.luc.cs.cs371.echo.impl
 
-import org.scalatest.funsuite.AnyFunSuite
-import org.scalatestplus.scalacheck.Checkers
+import org.scalacheck.Prop.forAll
 
-/**
-  * Property-based testing in ScalaTest using the Checkers mixin
-  * (preferred over using ScalaCheck directly).
-  *
-  * [[http://www.scalatest.org/user_guide/writing_scalacheck_style_properties Using ScalaTest with Checkers]]
-  */
-class EchoCheck extends AnyFunSuite with Checkers:
+/** Checks the echo implementations' behavior for arbitrary strings. */
+class EchoCheck extends munit.ScalaCheckSuite:
 
-  val simpleEcho = new SimpleEcho
+  private val simpleEcho = new SimpleEcho
+  private val doubleEcho = new DoubleEcho
 
-  val doubleEcho = new DoubleEcho
+  property("A simple echo should echo its argument"):
+    forAll: (message: String) =>
+      assertEquals(simpleEcho.echo(message), message)
 
-  test("A simple echo should echo its argument"):
-    check:
-      (a: String) =>
-        simpleEcho.echo(a) == a
-
-  test("A double echo should echo twice its argument"):
-    check:
-      (a: String) =>
-        doubleEcho.echo(a) == a + " " + a
+  property("A double echo should echo twice its argument"):
+    forAll: (message: String) =>
+      assertEquals(doubleEcho.echo(message), message + "  " + message)
 
 end EchoCheck

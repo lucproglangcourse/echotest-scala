@@ -1,7 +1,7 @@
 # Overview
 
-Very simple example including an App and a few tests 
-(illustrating different testing styles).
+Very simple example including an App and MUnit tests illustrating
+example-based and ScalaCheck property-based testing.
 
 # Running the app
 

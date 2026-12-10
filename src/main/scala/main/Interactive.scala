@@ -32,8 +32,7 @@ object Interactive:
 
   // external entry point into Scala application
   def main(args: Array[String]): Unit =
-    ParserForMethods(this).runOrExit(args.toIndexedSeq)
-    ()
+    ParserForMethods(this).runOrExit(args.toIndexedSeq): Unit
 
   private def isInputFromTerminal: Boolean =
     System.console() != null ||
