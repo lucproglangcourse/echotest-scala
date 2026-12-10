@@ -24,7 +24,7 @@ jobs:
 #      run: sbt "coverage ; testOnly * -- --exclude-tags=expected-fail ; coverageReport"
 
     - name: Run full test suite (student fork)
-      if: github.repository_owner != 'lucproglangcourse'
+#      if: github.repository_owner != 'lucproglangcourse'
       run: |
         mkdir -p target/out/jvm/scala-3.9.0/echotest-scala/scoverage-data
         sbt "coverage ; test ; coverageReport"
