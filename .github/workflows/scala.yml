@@ -22,6 +22,11 @@ jobs:
     - name: Create scoverage directory
       run: mkdir -p "target/out/jvm/scala-3.9.0/${GITHUB_REPOSITORY##*/}/scoverage-data"
 
+    - name: Check code formatting
+      run: sbt scalafmtCheckAll
+    - name: Compile project
+      run: sbt compile
+
     - name: Run tests (upstream demo baseline)
       if: github.repository_owner == 'lucproglangcourse'
       run: sbt --batch "coverage ; testOnly * -- --exclude-tags=expected-fail ; coverageReport"
