@@ -11,6 +11,10 @@ example-based and ScalaCheck property-based testing.
 
     sbt test
 
+Run the CLI acceptance smoke tests (requires `uv`, `sbt`, and Java):
+
+    uv run scripts/smoke_test.py
+
 # Determining test coverage
 
     sbt clean coverage test coverageReport
