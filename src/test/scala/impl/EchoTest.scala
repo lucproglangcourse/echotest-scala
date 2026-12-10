@@ -44,10 +44,13 @@ class EchoTest extends munit.FunSuite:
       scala.Console.withIn(in):
         main.Interactive.main(Array("--prompt"))
     val lines = ba.toString(UTF_8).linesIterator.toList
-    assertEquals(lines, List(
-      "Enter a message to echo (EOF to exit) >hello",
-      "Enter a message to echo (EOF to exit) >world",
-      "Enter a message to echo (EOF to exit) >"
-    ))
+    assertEquals(
+      lines,
+      List(
+        "Enter a message to echo (EOF to exit) >hello",
+        "Enter a message to echo (EOF to exit) >world",
+        "Enter a message to echo (EOF to exit) >"
+      )
+    )
 
 end EchoTest

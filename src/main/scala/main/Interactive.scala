@@ -2,7 +2,7 @@ package edu.luc.cs.cs371.echo
 package main
 
 import edu.luc.cs.cs371.echo.impl.{DoubleEcho, SimpleEcho}
-import mainargs.{Flag, ParserForMethods, arg, main}
+import mainargs.{arg, main, Flag, ParserForMethods}
 
 object Interactive:
 
@@ -18,16 +18,13 @@ object Interactive:
     val doPrompt = prompt.value || isInputFromTerminal
 
     val echo = if doubleEcho.value then new DoubleEcho else new SimpleEcho
-    if doPrompt then
-      print(promptString)
+    if doPrompt then print(promptString)
     var line = Option(scala.io.StdIn.readLine())
     while line.isDefined do
       println(echo.echo(line.get))
       // terminate on I/O error such as SIGPIPE
-      if scala.sys.process.stdout.checkError() then
-        sys.exit(1)
-      if doPrompt then
-        print(promptString)
+      if scala.sys.process.stdout.checkError() then sys.exit(1)
+      if doPrompt then print(promptString)
       line = Option(scala.io.StdIn.readLine())
 
   // external entry point into Scala application
@@ -37,6 +34,6 @@ object Interactive:
   private def isInputFromTerminal: Boolean =
     System.console() != null ||
       System.getProperty("os.name").nn.toLowerCase.nn.contains("windows") &&
-        sys.process.stdin.available() == 0
+      sys.process.stdin.available() == 0
 
 end Interactive
