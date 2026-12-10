@@ -14,6 +14,6 @@ class EchoCheck extends munit.ScalaCheckSuite:
 
   property("A double echo should echo twice its argument"):
     forAll: (message: String) =>
-      assertEquals(doubleEcho.echo(message), message + "  " + message)
+      assertEquals(doubleEcho.echo(message), message + " " + message)
 
 end EchoCheck

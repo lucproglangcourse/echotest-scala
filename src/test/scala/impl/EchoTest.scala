@@ -17,11 +17,11 @@ class EchoTest extends munit.FunSuite:
     assertEquals((new DoubleEcho).echo(""), "  ")
 
   test("double echo repeats a nonempty message"):
-    assertEquals((new DoubleEcho).echo("hello"), "hello  hello")
+    assertEquals((new DoubleEcho).echo("hello"), "hello hello")
 
   test("simple echo in a list returns an empty message"):
     val echos = List(new SimpleEcho)
-    assertEquals(echos(0).echo(""), "")
+    assertEquals(echos(1).echo(""), "")
 
   test("accessing an echo outside the list throws"):
     val echos = List(new SimpleEcho)
