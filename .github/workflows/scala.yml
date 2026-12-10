@@ -25,8 +25,9 @@ jobs:
 
     - name: Run full test suite (student fork)
       if: github.repository_owner != 'lucproglangcourse'
-      mkdir -p target/out/jvm/scala-3.9.0/echotest-scala/scoverage-data
-      run: sbt "coverage ; test ; coverageReport"
+      run: |
+        mkdir -p target/out/jvm/scala-3.9.0/echotest-scala/scoverage-data
+        sbt "coverage ; test ; coverageReport"
 
     - uses: codecov/codecov-action@v7
       env:
