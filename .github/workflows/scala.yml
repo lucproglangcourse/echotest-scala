@@ -27,7 +27,7 @@ jobs:
 #      if: github.repository_owner != 'lucproglangcourse'
       run: |
         mkdir -p target/out/jvm/scala-3.9.0/echotest-scala/scoverage-data
-        sbt --no-server --batch "coverage ; test ; coverageReport"
+        sbt --batch "coverage ; test ; coverageReport"
 
     - uses: codecov/codecov-action@v7
       env:
