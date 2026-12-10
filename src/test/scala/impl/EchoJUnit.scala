@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Assertions.*
 
 import java.io.{ByteArrayOutputStream, PrintStream}
 import java.nio.charset.StandardCharsets.UTF_8
-import scala.jdk.CollectionConverters.*
 
 /**
   * Plain JUnit testing without ScalaTest.
@@ -42,10 +41,10 @@ class EchoJUnit:
   def testSimpleAlsoUsingList: Unit =
     val echos = List(new SimpleEcho)
     try
-      val result = echos(1).echo("")
+      val _ = echos(1).echo("")
       fail("should have gotten an IndexOutOfBoundsException by now!")
     catch
-      case ex: IndexOutOfBoundsException => // all good
+      case _: IndexOutOfBoundsException => // all good
 
   @Test
   def testMainEndToEnd: Unit =

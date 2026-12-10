@@ -14,11 +14,11 @@ object EchoSpec extends Properties("Echo"):
 
   val doubleEcho = new DoubleEcho
 
-  property("simpleEcho") = forAll:
+  val _ = property("simpleEcho") = forAll:
     (a: String) =>
       simpleEcho.echo(a) == a
 
-  property("doubleEcho") = forAll:
+  val _ = property("doubleEcho") = forAll:
     (a: String) =>
       doubleEcho.echo(a) == a + " " + a
 
